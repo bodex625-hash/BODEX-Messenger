@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APKs
 on:
   workflow_dispatch:
   push:
@@ -17,9 +17,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Build debug APK
+      - name: Build member and admin APKs
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: BODEX-Messenger-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BODEX-Admin-debug
+          path: admin/build/outputs/apk/debug/admin-debug.apk
