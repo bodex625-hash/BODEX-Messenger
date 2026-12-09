@@ -238,7 +238,7 @@ public class MainActivity extends Activity {
     private interface Done { void run(JSONObject result); }
 
     private void call(String path, String method, JSONObject data, String authToken, Done done) {
-        status.setText("جارٍ الاتصال...");
+        if (status != null) status.setText("جارٍ الاتصال...");
         io.execute(() -> {
             HttpURLConnection connection = null;
             try {
